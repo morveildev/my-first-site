@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Моя страница</title>
+    <style>
+        button:hover {
+            background: #ff0000 !important;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e2a3a, #2c3e50);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 24px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: scale(1.02);
+        }
+        h1 {
+            color: #1e2a3a;
+            font-size: 28px;
+            margin-top: 0;
+            border-bottom: 4px solid #3498db;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        ul li {
+            background: #f8f9fa;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            border-left: 5px solid #3498db;
+            font-weight: 500;
+            transition: background 0.2s ease;
+        }
+        ul li:hover {
+            background: #e9ecef;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            background: #2c3e50;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+        a:hover {
+            background: #3498db;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <p id="message" style="font-size: 20px; color: #2c3e50; margin-top: 20px; font-weight: 600;">
+            👋 Нажми на кнопку ниже
+        </p>
+        <span class="subtitle">✦ Junior Developer</span>
+        <h1>Привет, я Иван</h1>
+        <p style="font-size: 18px; color: #34495e;">
+            Мне 20 лет, учусь на 4 курсе. Хочу создавать крутые интерфейсы.
+        </p>
+        <h3 style="color: #2c3e50;">🎧 Музыка и моя жизнь</h3>
+        <ul>
+            <li>💻 Свободное время за компом — люблю программировать</li>
+            <li>🎸 Учусь играть на гитаре</li>
+            <li>🍕 Обожаю вкусно покушать</li>
+        </ul>
+
+        <a href="https://github.com" target="_blank">Мой GitHub →</a>
+        <br><br>
+
+        <button onclick="sayHello()" style="background: #3498db; color: white; border: none; padding: 12px 24px; border-radius: 30px; font-size: 16px; font-weight: 600; cursor: pointer;">
+            Нажми меня
+        </button>
+        <br>
+        <button onclick="resetCounter()" style="background: #e74c3c; color: white; border: none; padding: 10px 24px; border-radius: 30px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 10px;">
+            🔄 Сброс
+        </button>
+
+        <p id="counterDisplay" style="font-size: 24px; color: #8a20c7; margin-top: 15px;">
+            Нажатий: 0
+        </p>
+    </div>
+
+    <script>
+        // ⚠️ ВАЖНО: переменные объявляем ДО использования!
+        let clickCount = 0;  // 👈 Сначала создаём переменную
+        
+function resetCounter() {
+    clickCount = 0;
+    document.getElementById('counterDisplay').innerHTML = 'Нажатий: 0';
+    document.getElementById('message').innerHTML = '🔄 Счётчик сброшен! Нажми снова';
+    
+    // 👇 ВОЗВРАЩАЕМ ФИОЛЕТОВЫЙ ЦВЕТ
+    document.getElementById('counterDisplay').style.color = '#8a20c7';
+}
+
+
+        function sayHello() {
+            // Меняем приветствие
+            let output = document.getElementById('message');
+            output.innerHTML = '🎉 Привет, Иван! Ты нажал на кнопку! Круто, да?';
+
+            // Увеличиваем счётчик на 1
+            clickCount = clickCount + 1;
+
+            // Обновляем текст счётчика на странице
+            document.getElementById('counterDisplay').innerHTML = 'Нажатий: ' + clickCount;
+            let counterElement = document.getElementById('counterDisplay');
+    if (clickCount >= 10) {
+        counterElement.style.color = '#e74c3c'; // красный
+    } else if (clickCount >= 5) {
+        counterElement.style.color = '#f39c12'; // оранжевый
+    } else {
+        counterElement.style.color = '#8a20c7'; // фиолетовый (как у тебя сейчас)
+    }
+        
+}
+</script>
+        
+
+
+</body>
+</html>
